@@ -40,7 +40,9 @@
 })();
 
 (function(){
-  var t=document.querySelector(".ticker"),b=t&&t.querySelector(".ticker-toggle");
-  if(!b)return;
-  b.addEventListener("click",function(){var p=t.classList.toggle("paused");b.setAttribute("aria-pressed",p?"true":"false")});
+  /* Constant, slow speed (~40px/s) whatever the screen width */
+  var t=document.querySelector(".ticker-track"),g=t&&t.querySelector(".ticker-group");
+  if(!g)return;
+  function set(){t.style.setProperty("--ticker-dur",Math.max(30,g.offsetWidth/40)+"s")}
+  set();window.addEventListener("resize",set);if(document.fonts)document.fonts.ready.then(set);
 })();
