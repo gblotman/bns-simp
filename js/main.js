@@ -38,3 +38,9 @@
   var l=document.querySelector("a.find-link");
   if(l)l.addEventListener("click",function(){var p=location.pathname;if((p.slice(-1)==="/"||/index\.html$/.test(p))&&location.hash==="#find-us"){var s=document.getElementById("find-us");if(s)s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});setTimeout(go,50);}});
 })();
+
+(function(){
+  var t=document.querySelector(".ticker"),b=t&&t.querySelector(".ticker-toggle");
+  if(!b)return;
+  b.addEventListener("click",function(){var p=t.classList.toggle("paused");b.setAttribute("aria-pressed",p?"true":"false")});
+})();
