@@ -133,3 +133,23 @@ html.a11y-font body *:not(#a11y-root):not(#a11y-root *){font-family:Arial,Helvet
 html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><path d='M4 2 L4 38 L14 29 L21 44 L28 41 L21 27 L35 27 Z' fill='black' stroke='white' stroke-width='3'/></svg>") 4 2,auto!important}
 @media(prefers-reduced-motion:reduce){#a11y-btn{transition:none}}
+
+/* Hiring ticker */
+.ticker{position:relative;display:flex;align-items:center;background:var(--ink);color:#fff;font-weight:700;font-size:1.05rem;overflow:hidden}
+.ticker-viewport{flex:1;overflow:hidden;min-width:0}
+.ticker-track{display:flex;width:max-content;animation:ticker-rtl var(--ticker-dur,120s) linear infinite}
+.ticker-group{display:flex;flex:none}
+.ticker-item{display:inline-flex;align-items:center;gap:10px;padding-inline:28px;white-space:nowrap;border-inline-start:2px solid rgba(255,255,255,.25)}
+.ticker-item strong{color:#fff;background:var(--red);padding:2px 12px;border-radius:999px;font-weight:700}
+.ticker-sep{font-size:1.1em}
+.ticker a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ticker a:focus-visible{outline:3px solid #fff;outline-offset:-3px;box-shadow:none}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+@keyframes ticker-rtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
+/* No motion (a11y widget or OS setting): one static, centered message */
+html.a11y-still .ticker-track{animation:none;width:auto;justify-content:center}
+html.a11y-still .ticker-group+.ticker-group,html.a11y-still .ticker-group>span[aria-hidden]{display:none}
+html.a11y-still .ticker-item{border:0}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none;width:auto;justify-content:center}.ticker-group+.ticker-group,.ticker-group>span[aria-hidden]{display:none}.ticker-item{border:0}}
+@media(max-width:480px){.ticker{font-size:.95rem}.ticker-item{padding-inline:18px}}
+@media(min-width:768px){.ticker-item{padding-inline:clamp(60px,14vw,320px)}}

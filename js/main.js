@@ -38,3 +38,11 @@
   var l=document.querySelector("a.find-link");
   if(l)l.addEventListener("click",function(){var p=location.pathname;if((p.slice(-1)==="/"||/index\.html$/.test(p))&&location.hash==="#find-us"){var s=document.getElementById("find-us");if(s)s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});setTimeout(go,50);}});
 })();
+
+(function(){
+  /* Constant, slow speed (~40px/s) whatever the screen width */
+  var t=document.querySelector(".ticker-track"),g=t&&t.querySelector(".ticker-group");
+  if(!g)return;
+  function set(){t.style.setProperty("--ticker-dur",Math.max(30,g.offsetWidth/40)+"s")}
+  set();window.addEventListener("resize",set);if(document.fonts)document.fonts.ready.then(set);
+})();
