@@ -140,7 +140,8 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml;utf8,<svg xml
 .ticker-track{display:flex;width:max-content;animation:ticker-rtl var(--ticker-dur,120s) linear infinite}
 .ticker-group{display:flex;flex:none}
 .ticker-item{display:inline-flex;align-items:center;gap:10px;padding-inline:28px;white-space:nowrap;border-inline-start:2px solid rgba(255,255,255,.25)}
-.ticker-item strong{color:#fff;background:var(--red);padding:2px 12px;border-radius:999px;font-weight:700}
+.ticker a.ticker-pill{color:#fff;background:var(--red);padding:2px 14px;border-radius:999px;font-weight:700;text-decoration:none;min-height:0}
+.ticker a.ticker-pill:hover{background:#fff;color:var(--red)}
 .ticker-sep{font-size:1.1em}
 .ticker a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .ticker a:focus-visible{outline:3px solid #fff;outline-offset:-3px;box-shadow:none}
